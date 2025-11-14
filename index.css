@@ -1,0 +1,294 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Inter", sans-serif;
+  background: #0f0f0f;
+  color: #eaeaea;
+  line-height: 1.6;
+  font-family: "Orbitron", sans-serif;
+}
+ section .btnn{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 5%;
+  background: rgba(255, 255, 255, 0.15); /* Slightly more visible white tint */
+  backdrop-filter: blur(12px) saturate(180%); /* More blur + color pop */
+  -webkit-backdrop-filter: blur(12px) saturate(180%); /* For Safari */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Gentle shadow for depth */
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #00ffae;
+}
+
+/* Hero Section */
+.hero {
+  height: 50vh;
+  width: 80%;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  bottom: 0;
+  background: #89e9ca5d;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  z-index: -1;
+  animation: pulse 2s infinite;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0px;
+  right: 0;
+  bottom: 0;
+  background: #89e9ca5d;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  z-index: -1;
+  animation: pulse 2s infinite;
+}
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.highlight {
+  color: #00ffae;
+}
+
+.btn {
+  background: #00ffae;
+  color: #0f0f0f;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background: #00d693;
+}
+
+/* About Section */
+.about {
+  padding: 5rem 10%;
+  text-align: center;
+  width: 90%;
+  margin: 40px auto;
+  background: none; /* transparent white overlay */
+  backdrop-filter: blur(10px); /* adds the glass blur */
+  -webkit-backdrop-filter: blur(10px); /* Safari support */
+
+  border: 1px solid rgba(255, 255, 255, 0.3); /* subtle border for glass edge */
+  border-radius: 12px; /* optional: rounded corners */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+.projects,
+.contact {
+  padding: 5rem 10%;
+  text-align: center;
+}
+
+.about p {
+  max-width: 600px;
+  margin: 1rem auto;
+  color: #bdbdbd;
+}
+
+/* Projects */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.project-card {
+  background: #181818;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.project-card #four {
+  height: 300px;
+  object-fit: cover;
+}
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card img {
+  width: 100%;
+  height: auto;
+}
+
+.project-card h3 {
+  margin: 1rem 0 0.5rem;
+}
+
+.project-card p {
+  color: #bdbdbd;
+  padding: 0 1rem 1.5rem;
+}
+#five {
+  height: 300px;
+  background: rgba(255, 255, 255, 0.15); /* Slightly more visible white tint */
+  backdrop-filter: blur(12px) saturate(180%); /* More blur + color pop */
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#five h1 {
+  background: linear-gradient(90deg, #ff00cc, #3333ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#five p {
+ margin-top: 40px;
+}
+.social-icons {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 60px;
+  gap: 1rem;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 1.3rem;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+}
+
+.social-icons a:nth-child(1):hover {
+  color: #333;
+} /* GitHub */
+.social-icons a:nth-child(2):hover {
+  color: #1da1f2;
+} /* Twitter */
+.social-icons a:nth-child(3):hover {
+  color: #1877f2;
+} /* Facebook */
+.social-icons a:nth-child(4):hover {
+  color: #25d366;
+} /* WhatsApp */
+
+/* Footer */
+footer {
+  background: #0a0a0a;
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+  color: #999;
+}
+
+section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 1.2rem;
+  }
+  body{
+    font-size: 14px;
+  }
+  .logo {
+    font-size: 1rem;
+    padding: 0 8px;
+    /* margin: 0 auto; */
+  }
+  .hero h1,
+  span {
+    font-size: 1.5rem;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    bottom: 0;
+    background: #89e9ca5d;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    z-index: -1;
+    animation: pulse 2s infinite;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0px;
+    right: 0;
+    bottom: 0;
+    background: #89e9ca5d;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    z-index: -1;
+    animation: pulse 2s infinite;
+  }
+  .about {
+    padding: 2rem 5%;
+    border: none;
+  }
+}
